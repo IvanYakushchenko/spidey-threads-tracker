@@ -3,6 +3,7 @@ import spideyLogo from "../assets/images/spider-man.png";
 import nedLogo from "../assets/images/ned.png";
 import starkIndustryLogo from "../assets/images/Stark_Industries_Logo.png";
 import { useNavigate } from "react-router-dom";
+import Footer from "../components/Footer";
 
 function App() {
     const navigate = useNavigate();
@@ -99,14 +100,7 @@ function App() {
                     </button>
                 </div>
             </div>
-
-            <footer className="w-full flex justify-center items-center pt-6">
-                <img
-                    src={starkIndustryLogo}
-                    alt="Stark Industries Logo"
-                    className="w-full max-w-[200px] h-12 object-contain pixelated brightness-0 invert opacity-90 hover:opacity-100 transition-opacity"
-                />
-            </footer>
+            <Footer/>
         </main>
     );
 }
