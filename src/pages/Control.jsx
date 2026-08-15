@@ -143,7 +143,12 @@ function Control({ threads = [], onAddThread, onDeleteThread }) {
                 {/* RIGHT COLUMN */}
                 <section className="bg-white border-4 border-red-700 p-4 rounded-xl text-red-900 shadow-lg md:col-span-2 flex flex-col min-h-0 h-full">
                     <div className="flex justify-between items-center mb-3 pb-1 border-b-2 border-red-200 shrink-0">
-                        <h2 className="font-pixel text-xs text-red-600 uppercase">
+                        <h2 className="font-pixel text-xs text-red-600 uppercase flex items-center gap-2">
+                            {/* Live section status dot */}
+                            <span className="relative flex h-2 w-2">
+                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                                <span className="relative inline-flex rounded-full h-2 w-2 bg-red-600"></span>
+                            </span>
                             Active Threads ({threads.length})
                         </h2>
                         <span className="font-hud text-xs text-red-400">
@@ -170,6 +175,12 @@ function Control({ threads = [], onAddThread, onDeleteThread }) {
                                 >
                                     <div className="flex flex-col gap-0.5">
                                         <div className="flex items-center gap-2">
+                                            {/* Pulse Dot Indicator */}
+                                            <span className="relative flex h-2 w-2 shrink-0">
+                                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                                                <span className="relative inline-flex rounded-full h-2 w-2 bg-red-600"></span>
+                                            </span>
+
                                             <span className="font-pixel text-xs text-red-700 uppercase">
                                                 {thread.title}
                                             </span>
@@ -187,11 +198,11 @@ function Control({ threads = [], onAddThread, onDeleteThread }) {
                                             </span>
                                         </div>
                                         {thread.description && (
-                                            <p className="font-hud text-xs text-red-900">
+                                            <p className="font-hud text-xs text-red-900 pl-4">
                                                 {thread.description}
                                             </p>
                                         )}
-                                        <span className="font-hud text-[10px] text-red-400">
+                                        <span className="font-hud text-[10px] text-red-400 pl-4">
                                             GPS: [{thread.lat}, {thread.lng}]
                                         </span>
                                     </div>

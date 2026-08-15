@@ -1,19 +1,22 @@
 import { useNavigate, useLocation } from "react-router-dom";
+import InteractiveHangingSpider from "./HangingSpider";
 
 export default function Header() {
     const navigate = useNavigate();
     const location = useLocation();
 
     const getRoleSubtitle = () => {
-        if (location.pathname === "/control") {
-            return "NED LEED";
-        } else if (location.pathname === "/threads") {
+        if (location.pathname === "/control"){
+            return "NED LEEDS";
+        } 
+        else if (location.pathname === "/threads"){
             return "SPIDER-MAN";
         }
+        return "TACTICAL NETWORK";
     };
 
     return (
-        <header className="w-full max-w-5xl flex justify-between items-center border-b-2 border-white/60 pb-3 mb-6">
+        <header className="relative w-full max-w-5xl flex justify-between items-center border-b-2 border-white/60 pb-3 mb-6">
             <div>
                 <h1 className="font-pixel text-white text-base sm:text-lg tracking-wider uppercase">
                     spidey-threads-tracker
@@ -30,11 +33,18 @@ export default function Header() {
                 >
                     Switch Role
                 </button>
-
-                <span className="font-pixel text-[10px] bg-white text-red-600 px-3 py-1.5 rounded font-bold hidden sm:inline-block">
-                    SYSTEM ONLINE
-                </span>
+                <div className="flex flex-col">
+                    <span className="font-pixel text-[10px] bg-white text-red-600 px-3 py-1.5 rounded font-bold hidden sm:inline-flex items-center gap-2">
+                        SYSTEM ONLINE
+                        <span className="relative flex h-2 w-2 shrink-0">
+                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                        </span>
+                    </span>
+                </div>
             </div>
+
+            <InteractiveHangingSpider />
         </header>
     );
 }

@@ -4,33 +4,35 @@ import nedLogo from "../assets/images/ned.png";
 import starkIndustryLogo from "../assets/images/Stark_Industries_Logo.png";
 import { useNavigate } from "react-router-dom";
 import Footer from "../components/Footer";
+import HangingSpider from "../components/HangingSpider";
 
 function App() {
     const navigate = useNavigate();
     const [selectedRole, setSelectedRole] = useState(
-        localStorage.getItem("userRole") || null,
+        localStorage.getItem("userRole") || null
     );
 
     const handleSelectRole = (role) => {
         setSelectedRole(role);
         localStorage.setItem("userRole", role);
 
-        if(role === "ned"){
+        if (role === "ned") {
             navigate("/control");
             console.log("ned");
-        }
-        else if(role === "spidey"){
-            navigate("/threads")
+        } else if (role === "spidey") {
+            navigate("/threads");
             console.log("spider man");
         }
     };
 
     return (
         <main className="min-h-screen bg-red-600 flex flex-col items-center p-4">
-            <header className="w-full max-w-2xl flex justify-center items-center border-b-2 border-white/60 pb-2 mb-4">
+            <header className="relative w-full max-w-2xl flex justify-center items-center border-b-2 border-white/60 pb-2 mb-4">
                 <h1 className="font-pixel text-white text-xs tracking-wider uppercase">
                     spidey-threads-tracker
                 </h1>
+
+                <HangingSpider />
             </header>
 
             <div className="w-full max-w-md flex flex-col items-center my-auto">
@@ -57,12 +59,20 @@ function App() {
                         </div>
                         <div className="flex flex-col">
                             <span
-                                className={`font-pixel text-xs ${selectedRole === "spidey" ? "text-white" : "text-red-600"}`}
+                                className={`font-pixel text-xs ${
+                                    selectedRole === "spidey"
+                                        ? "text-white"
+                                        : "text-red-600"
+                                }`}
                             >
                                 SPIDER-MAN
                             </span>
                             <span
-                                className={`font-hud text-base leading-none mt-1 ${selectedRole === "spidey" ? "text-red-100" : "text-red-900"}`}
+                                className={`font-hud text-base leading-none mt-1 ${
+                                    selectedRole === "spidey"
+                                        ? "text-red-100"
+                                        : "text-red-900"
+                                }`}
                             >
                                 Friendly neighbour
                             </span>
@@ -87,12 +97,20 @@ function App() {
                         </div>
                         <div className="flex flex-col">
                             <span
-                                className={`font-pixel text-xs ${selectedRole === "ned" ? "text-white" : "text-red-600"}`}
+                                className={`font-pixel text-xs ${
+                                    selectedRole === "ned"
+                                        ? "text-white"
+                                        : "text-red-600"
+                                }`}
                             >
                                 NED LEEDS
                             </span>
                             <span
-                                className={`font-hud text-base leading-none mt-1 ${selectedRole === "ned" ? "text-red-100" : "text-red-900"}`}
+                                className={`font-hud text-base leading-none mt-1 ${
+                                    selectedRole === "ned"
+                                        ? "text-red-100"
+                                        : "text-red-900"
+                                }`}
                             >
                                 Guy in the Chair
                             </span>
@@ -100,7 +118,7 @@ function App() {
                     </button>
                 </div>
             </div>
-            <Footer/>
+            <Footer />
         </main>
     );
 }

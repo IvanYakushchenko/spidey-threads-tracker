@@ -2,12 +2,12 @@
 @import "tailwindcss";
 
 
-@theme {
+@theme{
   --font-pixel: 'Press Start 2P', monospace;
   --font-hud: 'VT323', monospace;
 }
 
-@font-face {
+@font-face{
   font-family: 'Press Start 2P';
   src: url('./assets/fonts/PressStart2P-Regular.ttf') format('truetype');
   font-weight: 400;
@@ -15,7 +15,7 @@
   font-display: swap;
 }
 
-@font-face {
+@font-face{
   font-family: 'VT323';
   src: url('./assets/fonts/VT323-Regular.ttf') format('truetype');
   font-weight: 400;
