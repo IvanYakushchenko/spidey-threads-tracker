@@ -4,19 +4,21 @@ import spiderSprite from "../assets/images/SpiderMan_web.png";
 
 export default function InteractiveHangingSpider() {
     return (
-        <div className="absolute top-full left-1/12 -translate-x-1/5 pointer-events-none z-30">
+        <div className="absolute top-0 left-1/12 -translate-x-1/5 pointer-events-none z-30">
+            {/* Drop down and climb up */}
             <motion.div
                 initial={{ y: "-100%" }}
                 animate={{ y: ["-100%", "0%", "0%", "-100%"] }}
                 transition={{
-                    duration: 6,
-                    times: [0, 0.35, 0.75, 1],
+                    duration: 10,
+                    times: [0, 0.4, 0.7, 1],
                     repeat: Infinity,
-                    repeatDelay: 2,
-                    ease: [0.16, 1, 0.3, 1],
+                    repeatDelay: 3,
+                    ease: "easeInOut",
                 }}
                 className="flex flex-col items-center origin-top"
             >
+                {/* Pendulum swing */}
                 <motion.div
                     animate={{ rotate: [-3, 3, -3] }}
                     transition={{
@@ -26,28 +28,35 @@ export default function InteractiveHangingSpider() {
                     }}
                     className="flex flex-col items-center origin-top"
                 >
-                    <div className="w-[2px] h-20 bg-white/90"></div>
+                    {/* Spider & Web Container (Handles scaleX Flip) */}
+                    <motion.div
+                        animate={{ scaleX: [1, 1, -1, -1, 1] }}
+                        transition={{
+                            duration: 4,
+                            times: [0, 0.45, 0.5, 0.95, 1],
+                            repeat: Infinity,
+                            ease: "easeInOut",
+                        }}
+                        className="relative flex flex-col items-center"
+                        style={{ willChange: "transform" }}
+                    >
+                        {/* Web Line: Anchored directly above boots, automatically flips with scaleX */}
+                        <div className="w-[2px] h-20 bg-white/90 translate-x-[3px]" />
 
-                    <div className="w-[74px] h-[108px] overflow-hidden -mt-1 flex items-center justify-center">
-                        <motion.div
-                            animate={{ scaleX: [1, 1, -1, -1, 1] }}
-                            transition={{
-                                duration: 4,
-                                times: [0, 0.45, 0.5, 0.95, 1],
-                                repeat: Infinity,
-                                ease: "easeInOut",
-                            }}
-                            style={{
-                                width: "74px",
-                                height: "120px",
-                                backgroundImage: `url(${spiderSprite})`,
-                                backgroundRepeat: "no-repeat",
-                                backgroundPosition: "0px 0px",
-                                imageRendering: "pixelated",
-                                willChange: "transform",
-                            }}
-                        />
-                    </div>
+                        {/* Sprite Box */}
+                        <div className="w-[74px] h-[108px] overflow-hidden -mt-1 flex items-center justify-center">
+                            <div
+                                style={{
+                                    width: "74px",
+                                    height: "125px",
+                                    backgroundImage: `url(${spiderSprite})`,
+                                    backgroundRepeat: "no-repeat",
+                                    backgroundPosition: "0px 0px",
+                                    imageRendering: "pixelated",
+                                }}
+                            />
+                        </div>
+                    </motion.div>
                 </motion.div>
             </motion.div>
         </div>
