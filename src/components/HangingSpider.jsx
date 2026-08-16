@@ -2,9 +2,8 @@ import React from "react";
 import { motion } from "framer-motion";
 import spiderSprite from "../assets/images/SpiderMan_web.png";
 
-export default function InteractiveHangingSpider() {
+export default function InteractiveHangingSpider(){
     return (
-        /* Anchor slightly above top boundary (-top-2) so the origin point stays hidden behind header */
         <div className="absolute -top-4 left-1/12 -translate-x-1/5 pointer-events-none z-30">
             {/* Drop down and climb up */}
             <motion.div
@@ -19,7 +18,6 @@ export default function InteractiveHangingSpider() {
                 }}
                 className="flex flex-col items-center origin-top"
             >
-                {/* Pendulum swing */}
                 <motion.div
                     animate={{ rotate: [-3, 3, -3] }}
                     transition={{
@@ -29,7 +27,6 @@ export default function InteractiveHangingSpider() {
                     }}
                     className="flex flex-col items-center origin-top"
                 >
-                    {/* Spider & Web Container (Handles scaleX Flip) */}
                     <motion.div
                         animate={{ scaleX: [1, 1, -1, -1, 1] }}
                         transition={{
@@ -41,12 +38,10 @@ export default function InteractiveHangingSpider() {
                         className="relative flex flex-col items-center"
                         style={{ willChange: "transform" }}
                     >
-                        {/* Web Container: Clips top overflow so the thread starts cleanly at the line */}
                         <div className="w-full h-40 overflow-hidden flex justify-center">
                             <div className="w-[2px] h-full bg-white/90 translate-x-[3px]" />
                         </div>
 
-                        {/* Sprite Box */}
                         <div className="w-[74px] h-[108px] overflow-hidden -mt-1 flex items-center justify-center">
                             <div
                                 style={{

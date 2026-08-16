@@ -3,6 +3,32 @@ import Header from "../components/Header";
 import LocationPickerMap from "../components/LocationPickerMap";
 import Footer from "../components/Footer";
 
+// Asset references for severity badges
+import filterRed from "../assets/filters/filter_red.png";
+import filterGreen from "../assets/filters/filter_green.png";
+import filterWhite from "../assets/filters/filter_white.png";
+
+const SEVERITY_CONFIG = {
+    HIGH: {
+        label: "HIGH SEVERITY",
+        icon: filterRed,
+        bgColor: "bg-red-600",
+        borderColor: "border-red-600",
+    },
+    MEDIUM: {
+        label: "MEDIUM SEVERITY",
+        icon: filterGreen,
+        bgColor: "bg-emerald-600",
+        borderColor: "border-emerald-600",
+    },
+    LOW: {
+        label: "LOW SEVERITY",
+        icon: filterWhite,
+        bgColor: "bg-slate-500",
+        borderColor: "border-slate-500",
+    },
+};
+
 function Control({ threads = [], onAddThread, onDeleteThread }) {
     const [title, setTitle] = useState("");
     const [description, setDescription] = useState("");
@@ -61,19 +87,39 @@ function Control({ threads = [], onAddThread, onDeleteThread }) {
                             />
                         </div>
 
+                        {/* SEVERITY LEVEL SELECTOR WITH PIXEL LABELS */}
                         <div>
-                            <label className="block text-[10px] font-bold uppercase mb-0.5">
+                            <label className="block text-[10px] font-bold uppercase mb-1">
                                 Severity Level
                             </label>
-                            <select
-                                value={severity}
-                                onChange={(e) => setSeverity(e.target.value)}
-                                className="w-full p-1.5 border-2 border-red-300 rounded focus:outline-none focus:border-red-600 text-xs bg-red-50 font-bold text-red-900"
-                            >
-                                <option value="LOW">LOW SEVERITY</option>
-                                <option value="MEDIUM">MEDIUM SEVERITY</option>
-                                <option value="HIGH">HIGH SEVERITY</option>
-                            </select>
+                            <div className="grid grid-cols-3 gap-1.5">
+                                {Object.entries(SEVERITY_CONFIG).map(
+                                    ([key, config]) => {
+                                        const isSelected = severity === key;
+                                        return (
+                                            <button
+                                                key={key}
+                                                type="button"
+                                                onClick={() => setSeverity(key)}
+                                                className={`flex items-center justify-center gap-1 p-1 rounded border-2 transition-all cursor-pointer ${
+                                                    isSelected
+                                                        ? `${config.borderColor} bg-red-100 shadow-sm ring-1 ring-red-400`
+                                                        : "border-red-200 bg-red-50 opacity-70 hover:opacity-100"
+                                                }`}
+                                            >
+                                                <img
+                                                    src={config.icon}
+                                                    alt={key}
+                                                    className="w-4 h-4 object-contain pixelated shrink-0"
+                                                />
+                                                <span className="font-pixel text-[9px] text-red-900 uppercase">
+                                                    {key}
+                                                </span>
+                                            </button>
+                                        );
+                                    }
+                                )}
+                            </div>
                         </div>
 
                         <div>
@@ -133,9 +179,21 @@ function Control({ threads = [], onAddThread, onDeleteThread }) {
 
                         <button
                             type="submit"
-                            className="w-full py-2 bg-red-600 hover:bg-red-700 active:scale-[0.98] text-white font-pixel text-xs rounded transition-all uppercase tracking-wider mt-1 shadow"
+                            className={`
+                                mt-1 w-full py-3 px-4
+                                font-pixel text-xs tracking-widest uppercase
+                                rounded-lg transition-all duration-150 relative overflow-hidden
+                                bg-red-600 hover:bg-red-500 text-white shadow-[0_4px_0_0_#991b1b] hover:shadow-[0_2px_0_0_#991b1b] hover:translate-y-[2px] active:translate-y-[4px] active:shadow-none cursor-pointer border-2 border-red-400
+                            `}
                         >
-                            Broadcast Threat
+                            <span className="relative z-10 flex items-center justify-center gap-2">
+                                <span>Broadcast Threat</span>
+                                {title.trim() && (
+                                    <span className="animate-pulse ml-1">
+                                        ►
+                                    </span>
+                                )}
+                            </span>
                         </button>
                     </form>
                 </section>
@@ -144,7 +202,6 @@ function Control({ threads = [], onAddThread, onDeleteThread }) {
                 <section className="bg-white border-4 border-red-700 p-4 rounded-xl text-red-900 shadow-lg md:col-span-2 flex flex-col min-h-0 h-full">
                     <div className="flex justify-between items-center mb-3 pb-1 border-b-2 border-red-200 shrink-0">
                         <h2 className="font-pixel text-xs text-red-600 uppercase flex items-center gap-2">
-                            {/* Live section status dot */}
                             <span className="relative flex h-2 w-2">
                                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
                                 <span className="relative inline-flex rounded-full h-2 w-2 bg-red-600"></span>
@@ -161,62 +218,64 @@ function Control({ threads = [], onAddThread, onDeleteThread }) {
                             <p className="font-pixel text-xs">
                                 NO ACTIVE THREATS DISPATCHED
                             </p>
-                            <p className="font-hud text-xs mt-1">
-                                Click on the map on the left to set coordinates
-                                and broadcast intel.
-                            </p>
                         </div>
                     ) : (
                         <div className="flex flex-col gap-2.5 overflow-y-auto flex-1 pr-1">
-                            {threads.map((thread) => (
-                                <div
-                                    key={thread.id}
-                                    className="p-2.5 border-2 border-red-200 bg-red-50 rounded-lg flex justify-between items-start gap-4"
-                                >
-                                    <div className="flex flex-col gap-0.5">
-                                        <div className="flex items-center gap-2">
-                                            {/* Pulse Dot Indicator */}
-                                            <span className="relative flex h-2 w-2 shrink-0">
-                                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-                                                <span className="relative inline-flex rounded-full h-2 w-2 bg-red-600"></span>
-                                            </span>
+                            {threads.map((thread) => {
+                                const severityDetails =
+                                    SEVERITY_CONFIG[thread.severity] ||
+                                    SEVERITY_CONFIG.HIGH;
 
-                                            <span className="font-pixel text-xs text-red-700 uppercase">
-                                                {thread.title}
-                                            </span>
-                                            <span
-                                                className={`text-[9px] font-pixel px-1.5 py-0.5 rounded text-white ${
-                                                    thread.severity === "HIGH"
-                                                        ? "bg-red-600"
-                                                        : thread.severity ===
-                                                            "MEDIUM"
-                                                          ? "bg-orange-500"
-                                                          : "bg-yellow-500"
-                                                }`}
-                                            >
-                                                {thread.severity}
+                                return (
+                                    <div
+                                        key={thread.id}
+                                        className="p-2.5 border-2 border-red-200 bg-red-50 rounded-lg flex justify-between items-start gap-4"
+                                    >
+                                        <div className="flex flex-col gap-0.5">
+                                            <div className="flex items-center gap-2">
+                                                <span className="relative flex h-2 w-2 shrink-0">
+                                                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                                                    <span className="relative inline-flex rounded-full h-2 w-2 bg-red-600"></span>
+                                                </span>
+
+                                                <span className="font-pixel text-xs text-red-700 uppercase">
+                                                    {thread.title}
+                                                </span>
+
+                                                {/* PIXEL LABEL BADGE */}
+                                                <span className="inline-flex items-center gap-1 font-pixel text-[9px] px-1.5 py-0.5 rounded bg-red-200 text-red-900 border border-red-300">
+                                                    <img
+                                                        src={
+                                                            severityDetails.icon
+                                                        }
+                                                        alt={thread.severity}
+                                                        className="w-3.5 h-3.5 object-contain pixelated shrink-0"
+                                                    />
+                                                    {thread.severity}
+                                                </span>
+                                            </div>
+                                            {thread.description && (
+                                                <p className="font-hud text-xs text-red-900 pl-4">
+                                                    {thread.description}
+                                                </p>
+                                            )}
+                                            <span className="font-hud text-[10px] text-red-400 pl-4">
+                                                GPS: [{thread.lat},{" "}
+                                                {thread.lng}]
                                             </span>
                                         </div>
-                                        {thread.description && (
-                                            <p className="font-hud text-xs text-red-900 pl-4">
-                                                {thread.description}
-                                            </p>
-                                        )}
-                                        <span className="font-hud text-[10px] text-red-400 pl-4">
-                                            GPS: [{thread.lat}, {thread.lng}]
-                                        </span>
-                                    </div>
 
-                                    <button
-                                        onClick={() =>
-                                            onDeleteThread(thread.id)
-                                        }
-                                        className="font-pixel text-[9px] bg-red-200 hover:bg-red-600 hover:text-white text-red-800 px-2 py-1 rounded transition-colors shrink-0 uppercase"
-                                    >
-                                        Resolve
-                                    </button>
-                                </div>
-                            ))}
+                                        <button
+                                            onClick={() =>
+                                                onDeleteThread(thread.id)
+                                            }
+                                            className="font-pixel text-[9px] bg-red-200 hover:bg-red-600 hover:text-white text-red-800 px-2 py-1 rounded transition-colors shrink-0 uppercase"
+                                        >
+                                            Resolve
+                                        </button>
+                                    </div>
+                                );
+                            })}
                         </div>
                     )}
                 </section>

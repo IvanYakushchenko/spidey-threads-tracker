@@ -31,20 +31,18 @@ export default function Header() {
                     onClick={() => navigate("/authorize")}
                     className="font-pixel text-[10px] bg-red-800 hover:bg-red-900 text-white px-3 py-1.5 rounded transition-colors uppercase"
                 >
-                    Switch Role
+                    Log Out
                 </button>
                 <div className="flex flex-col">
                     <span className="font-pixel text-[10px] bg-white text-red-600 px-3 py-1.5 rounded font-bold hidden sm:inline-flex items-center gap-2">
                         SYSTEM ONLINE
-                        <span className="relative flex h-2 w-2 shrink-0">
+                        <span className="relative flex h-2 w-2 shrink-0 mb-0.5">
                             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                             <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                         </span>
                     </span>
                 </div>
             </div>
-
-            <InteractiveHangingSpider />
         </header>
     );
 }
