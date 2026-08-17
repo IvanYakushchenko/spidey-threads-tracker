@@ -61,11 +61,25 @@ function Control({ threads = [], onAddThread, onDeleteThread }) {
     };
 
     return (
-        <div className="h-screen bg-red-600 p-4 text-white flex flex-col justify-between items-center overflow-hidden">
+        <div className="relative h-screen bg-red-600 p-4 text-white flex flex-col justify-between items-center overflow-hidden">
+            {/* BACKGROUND GRID PATTERN & VIGNETTE FROM AUTHORIZATION PAGE */}
+            <div 
+                className="absolute inset-0 opacity-15 pointer-events-none"
+                style={{
+                    backgroundImage: `
+                        linear-gradient(to right, rgba(255, 255, 255, 0.2) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255, 255, 255, 0.2) 1px, transparent 1px)
+                    `,
+                    backgroundSize: "24px 24px"
+                }}
+            />
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,rgba(0,0,0,0.35)_100%)] pointer-events-none" />
+
             <Header />
-            <main className="w-full max-w-5xl grid grid-cols-1 md:grid-cols-3 gap-6 flex-1 min-h-0 my-auto py-2">
+
+            <main className="relative z-10 w-full max-w-5xl grid grid-cols-1 md:grid-cols-3 gap-6 flex-1 min-h-0 my-auto py-2">
                 {/* LEFT COLUMN */}
-                <section className="bg-white border-4 border-red-700 p-4 rounded-xl text-red-900 shadow-lg md:col-span-1 overflow-y-auto max-h-full">
+                <section className="bg-white border-4 border-red-700 p-4 rounded-xl text-red-900 shadow-[0_10px_25px_rgba(0,0,0,0.3)] md:col-span-1 overflow-y-auto max-h-full">
                     <h2 className="font-pixel text-xs text-red-600 mb-3 pb-1 border-b-2 border-red-200 uppercase">
                         + Dispatch Threat
                     </h2>
@@ -199,7 +213,7 @@ function Control({ threads = [], onAddThread, onDeleteThread }) {
                 </section>
 
                 {/* RIGHT COLUMN */}
-                <section className="bg-white border-4 border-red-700 p-4 rounded-xl text-red-900 shadow-lg md:col-span-2 flex flex-col min-h-0 h-full">
+                <section className="bg-white border-4 border-red-700 p-4 rounded-xl text-red-900 shadow-[0_10px_25px_rgba(0,0,0,0.3)] md:col-span-2 flex flex-col min-h-0 h-full">
                     <div className="flex justify-between items-center mb-3 pb-1 border-b-2 border-red-200 shrink-0">
                         <h2 className="font-pixel text-xs text-red-600 uppercase flex items-center gap-2">
                             <span className="relative flex h-2 w-2">

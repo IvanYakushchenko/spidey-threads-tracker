@@ -1,17 +1,14 @@
 import { useState } from "react";
 import spideyLogo from "../assets/images/spider-man.png";
 import nedLogo from "../assets/images/ned.png";
-import starkIndustryLogo from "../assets/images/Stark_Industries_Logo.png";
 import { useNavigate } from "react-router-dom";
 import Footer from "../components/Footer";
 import HangingSpider from "../components/HangingSpider";
 
-
-function App() {
+function Authorize() {
     const navigate = useNavigate();
-    const [selectedRole, setSelectedRole] = useState(
-        localStorage.getItem("userRole") || null
-    );
+    const [selectedRole, setSelectedRole] = useState(null);
+    
 
     const handleCardSelect = (role) => {
         setSelectedRole(role);
@@ -30,7 +27,8 @@ function App() {
     };
 
     return (
-        <main className="relative min-h-screen bg-red-600 flex flex-col items-center p-4 overflow-hidden">
+        <main className="relative min-h-screen bg-red-600 flex flex-col items-center p-4 overflow-hidden select-none">
+            {/* GRID & VIGNETTE BACKGROUND */}
             <div 
                 className="absolute inset-0 opacity-15 pointer-events-none"
                 style={{
@@ -42,6 +40,7 @@ function App() {
                 }}
             />
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,rgba(0,0,0,0.35)_100%)] pointer-events-none" />
+
             <header className="relative z-10 w-full max-w-2xl flex justify-center items-center border-b-2 border-white/60 pb-2 mb-4">
                 <h1 className="font-pixel text-white text-xs tracking-wider uppercase drop-shadow-[0_2px_0_rgba(0,0,0,0.5)]">
                     spidey-threads-tracker
@@ -134,6 +133,7 @@ function App() {
                         </div>
                     </button>
 
+                    {/* AUTHORIZE BUTTON */}
                     <button
                         type="button"
                         onClick={handleAuthorize}
@@ -162,4 +162,4 @@ function App() {
     );
 }
 
-export default App;
+export default Authorize;
